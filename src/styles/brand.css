@@ -1,0 +1,74 @@
+/* The source logo's two dominant colors; dark backgrounds retain their depth. */
+:root {
+  --green: #bbff3a;
+  --brand-blue: #1d4c9e;
+}
+
+.club-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.nav-logo {
+  width: 86px;
+  height: 72px;
+  flex: 0 0 auto;
+}
+.footer-brand {
+  transform: none;
+  display: inline-block;
+}
+.footer-logo {
+  width: 148px;
+}
+.club-emblem {
+  display: block;
+  width: 70px;
+  flex: 0 0 auto;
+}
+
+.logo-star {
+  transform-box: fill-box;
+  transform-origin: 50% 55%;
+  transition: transform 0.48s cubic-bezier(0.2, 0.85, 0.3, 1.5);
+}
+.logo-tail {
+  transition: filter 0.3s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brand:hover .logo-star,
+  .footer-brand:hover .logo-star {
+    transform: rotate(13deg) scale(1.065);
+  }
+  .brand:hover .logo-tail,
+  .footer-brand:hover .logo-tail {
+    filter: brightness(1.18);
+  }
+}
+.brand:focus-visible .logo-star,
+.footer-brand:focus-visible .logo-star {
+  transform: rotate(13deg) scale(1.065);
+}
+.brand:active .logo-star {
+  transform: rotate(-6deg) scale(0.94);
+}
+
+@media (max-width: 760px) {
+  .nav-logo {
+    width: 66px;
+    height: 55px;
+  }
+  .footer-logo {
+    width: 126px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .club-logo * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .logo-star {
+    transform: none !important;
+  }
+}

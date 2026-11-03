@@ -1,0 +1,139 @@
+---
+import { players } from '../lib/content';
+import Layout from '../layouts/Layout.astro';
+import Roster from '../components/Roster';
+import Arrow from '../components/Arrow.astro';
+import Pitch from '../components/Pitch.astro';
+import club from '../data/club.json';
+import { frontmatter, Content as PageBody } from '../content/pages/team.md';
+import type { TeamPage } from '../lib/page-types';
+const page = frontmatter as TeamPage;
+const history = page.history;
+---
+
+<Layout title="我们的球队 · 一起踢 YQT FC" active="team">
+  <section class="page-hero">
+    <span class="title-english" aria-hidden="true">
+      OUR PEOPLE.
+    </span>
+    <div class="container">
+      <span class="eyebrow">THE TEAM / 我们的球队</span>
+      <h1>{page.title}</h1>
+      <div class="markdown-body">
+        <PageBody />
+      </div>
+    </div>
+  </section>
+  <div class="container">
+    <nav class="page-tabs" aria-label="球队页面内容">
+      <a href="#players">认识队友</a>
+      <a href="#coaches">教练团队</a>
+      <a href="#managers">管理团队</a>
+      <a href="#history">历任教练</a>
+    </nav>
+  </div>
+  <section class="section" id="players">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">01 / THE SQUAD</span>
+          <h2>球场上的名字。</h2>
+        </div>
+      </div>
+      <Roster players={players} client:load />
+    </div>
+  </section>
+  <section class="section light-section" id="coaches">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">02 / COACHING TEAM</span>
+          <h2>让每一次练习，都有方向。</h2>
+        </div>
+      </div>
+      <div class="coach-grid">
+        {club.coaches.map((coach) => (
+          <article class="coach-card" data-reveal>
+            {coach.image ? (
+              <img src={coach.image} alt={coach.name} width="400" height="420" loading="lazy" />
+            ) : (
+              <div class="coach-placeholder" aria-label={`${coach.name} 的照片待补充`}>
+                {coach.name.slice(0, 1)}.
+              </div>
+            )}
+            <div class="coach-body">
+              <span class="eyebrow">{coach.role}</span>
+              <h3>{coach.name}</h3>
+              <ul>
+                {coach.bio.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section" id="managers">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">03 / BEHIND THE TEAM</span>
+          <h2>把大家聚在一起的人。</h2>
+        </div>
+      </div>
+      <div class="coach-grid manager-grid">
+        {club.managers.map((person) => (
+          <article class="coach-card" data-reveal>
+            <img src={person.image} alt={person.name} width="400" height="420" loading="lazy" />
+            <div class="coach-body">
+              <span class="eyebrow">{person.role}</span>
+              <h3>{person.name}</h3>
+              <ul>
+                {person.bio.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="section-note" style="margin-top:32px">
+        理事成员：{page.directors.join(' · ')}
+      </p>
+    </div>
+  </section>
+  <section class="section light-section" id="history">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">04 / PART OF OUR STORY</span>
+          <h2>感谢，一路同行。</h2>
+        </div>
+        <span class="eyebrow muted">历任教练</span>
+      </div>
+      <div class="history-list">
+        {history.map(({ name, info }) => (
+          <div>
+            <strong>{name}</strong>
+            <small>{info}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="join-banner">
+    <Pitch />
+    <div class="container">
+      <div>
+        <span class="eyebrow">THERE’S A PLACE FOR YOU</span>
+        <h2>下一次合影，期待有你。</h2>
+        <p>从一次训练开始，认识你的新队友。</p>
+      </div>
+      <a class="btn dark" href="/join/#contact">
+        联系队长 <Arrow />
+      </a>
+    </div>
+  </section>
+</Layout>

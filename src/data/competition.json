@@ -1,0 +1,95 @@
+{
+  "title": "桃源杯 · B 组",
+  "season": 2026,
+  "note": "小组前四出线。积分及进失球沿用原赛季公布记录。",
+  "scorersNote": "沿用官网队内射手榜记录，统计范围待赛季资料补充。",
+  "standings": [
+    {
+      "rank": 1,
+      "team": "清华大学",
+      "played": 5,
+      "won": 3,
+      "drawn": 2,
+      "lost": 0,
+      "goals": "14/4",
+      "points": 11
+    },
+    {
+      "rank": 2,
+      "team": "一起踢 FC",
+      "played": 5,
+      "won": 3,
+      "drawn": 2,
+      "lost": 0,
+      "goals": "11/5",
+      "points": 11
+    },
+    {
+      "rank": 3,
+      "team": "北京大学",
+      "played": 5,
+      "won": 2,
+      "drawn": 1,
+      "lost": 2,
+      "goals": "15/8",
+      "points": 7
+    },
+    {
+      "rank": 4,
+      "team": "龙联·木棉",
+      "played": 5,
+      "won": 1,
+      "drawn": 4,
+      "lost": 0,
+      "goals": "8/3",
+      "points": 7
+    },
+    {
+      "rank": 5,
+      "team": "深大荔湖",
+      "played": 5,
+      "won": 1,
+      "drawn": 1,
+      "lost": 3,
+      "goals": "10/17",
+      "points": 4
+    },
+    {
+      "rank": 6,
+      "team": "桃源同心",
+      "played": 5,
+      "won": 0,
+      "drawn": 0,
+      "lost": 5,
+      "goals": "4/27",
+      "points": 0
+    }
+  ],
+  "scorers": [
+    {
+      "name": "马啸龙",
+      "goals": 6,
+      "assists": 2
+    },
+    {
+      "name": "刘雪",
+      "goals": 5,
+      "assists": 6
+    },
+    {
+      "name": "王腾",
+      "goals": 4,
+      "assists": 1
+    },
+    {
+      "name": "Juca",
+      "goals": 3,
+      "assists": 8
+    },
+    {
+      "name": "Mika",
+      "goals": 3,
+      "assists": 1
+    }
+  ]
+}

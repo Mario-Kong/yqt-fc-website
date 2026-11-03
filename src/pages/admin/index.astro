@@ -1,0 +1,6 @@
+---
+// 后台模板独立于前台 Layout，避免导航脚本和 CMS 样式相互影响。
+import html from '../../../cms/index.html?raw';
+---
+
+<Fragment set:html={html} />

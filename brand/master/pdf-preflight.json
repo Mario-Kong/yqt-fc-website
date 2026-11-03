@@ -1,0 +1,12 @@
+{
+  "master_pdf_pages": 4,
+  "proof_pdf_pages": 2,
+  "master_raster_images": 0,
+  "master_text_operators": 0,
+  "spot_channels": [
+    "/YQT_BLUE",
+    "/YQT_LIME"
+  ],
+  "overprint": false,
+  "pdf_x_certified": false
+}

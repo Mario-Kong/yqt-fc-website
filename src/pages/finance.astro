@@ -1,0 +1,83 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FinanceExplorer from '../components/FinanceExplorer';
+import Arrow from '../components/Arrow.astro';
+import archive from '../data/training.json';
+import { frontmatter, Content as PageBody } from '../content/pages/finance.md';
+import type { FinancePage } from '../lib/page-types';
+const page = frontmatter as FinancePage;
+import { reports, seasons, matches } from '../lib/content';
+const selectedSeason = seasons.find((s) => s.year === page.reviewYear);
+const stats =
+  page.reviewYear === 2025
+    ? archive.archive2025
+    : {
+        trainingSessions: selectedSeason?.completedSessions ?? '待补充',
+        xiliSessions: null,
+        bantianSessions: null,
+        matches: matches.filter(
+          (m) => m.date.startsWith(String(page.reviewYear)) && m.status === 'completed',
+        ).length,
+      };
+---
+
+<Layout title="财务公开 · 一起踢 YQT FC" active="finance">
+  <section class="page-hero">
+    <span class="title-english" aria-hidden="true">
+      OPEN BOOK.
+    </span>
+    <div class="container">
+      <span class="eyebrow">TRANSPARENCY / 财务公开</span>
+      <h1 class="preserve-lines">{page.title}</h1>
+      <p>{page.intro}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">
+            ANNUAL REPORTS / {reports.at(-1)?.year}—{reports[0]?.year}
+          </span>
+          <h2>翻开这一年的记录。</h2>
+        </div>
+      </div>
+      <FinanceExplorer reports={reports} client:load />
+    </div>
+  </section>
+  <section class="section light-section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">{page.reviewYear} / A YEAR ON THE PITCH</span>
+          <h2>{page.reviewTitle}</h2>
+        </div>
+      </div>
+      <div class="stats-strip" style="grid-template-columns:repeat(3,1fr);border:0;padding-top:0">
+        <div class="stat" style="padding-left:0;border:0">
+          <strong>{stats.trainingSessions}</strong>
+          <small>场训练</small>
+          <p>
+            西丽 {stats.xiliSessions ?? '待补充'} 场 · 坂田 {stats.bantianSessions ?? '待补充'} 场
+          </p>
+        </div>
+        <div class="stat">
+          <strong>{stats.matches}</strong>
+          <small>场比赛</small>
+          <p>正式赛事与友谊赛</p>
+        </div>
+        <div class="stat">
+          <strong>{page.achievement}</strong>
+          <small>{page.achievementUnit}</small>
+          <p>{page.achievementLabel}</p>
+        </div>
+      </div>
+      <div class="markdown-body" style="max-width:680px;font-size:14px;margin-top:15px">
+        <PageBody />
+      </div>
+      <a class="text-link" href="/join/#membership" style="margin-top:30px">
+        了解会员支持方式 <Arrow />
+      </a>
+    </div>
+  </section>
+</Layout>

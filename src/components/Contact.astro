@@ -1,0 +1,23 @@
+---
+import club from '../data/club.json';
+const { compact = false } = Astro.props;
+---
+
+<div class:list={['contact-grid', { compact }]}>
+  {club.camps
+    .filter((camp) => camp.enabled)
+    .map((camp) => (
+      <article class="contact-card">
+        <span class="eyebrow">
+          {camp.english} / {camp.name}
+        </span>
+        <h3>找{camp.contact}，一起上场。</h3>
+        <p>
+          微信号 <strong>{camp.wechat}</strong>
+        </p>
+        <button class="copy-button" data-copy={camp.wechat} type="button">
+          复制微信号 <span aria-hidden="true">↗</span>
+        </button>
+      </article>
+    ))}
+</div>

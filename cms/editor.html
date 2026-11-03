@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>一起踢 · 内容编辑</title>
+    <link rel="icon" href="/favicon.svg?v=full-20261103" type="image/svg+xml" />
+    <style>
+      body {
+        margin: 0;
+      }
+      #status {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 10000;
+        padding: 5px 12px;
+        background: #142922;
+        color: #d3efad;
+        font: 11px/1.4 system-ui;
+        pointer-events: none;
+      }
+      .yqt-input {
+        width: 100%;
+        padding: 9px 10px;
+        box-sizing: border-box;
+        border: 1px solid #89968f;
+        border-radius: 4px;
+        font: inherit;
+        background: transparent;
+        color: inherit;
+      }
+      .yqt-ledger {
+        overflow: auto;
+      }
+      .yqt-ledger table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 400px;
+      }
+      .yqt-ledger td,
+      .yqt-ledger th {
+        padding: 6px;
+        text-align: left;
+      }
+      .yqt-ledger td:nth-child(2) {
+        width: 120px;
+      }
+      .yqt-ledger button,
+      .yqt-records button {
+        padding: 7px 12px;
+        margin: 6px 0;
+        border: 1px solid #879990;
+        border-radius: 4px;
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+      }
+      .yqt-total {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .yqt-batch {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .yqt-batch label {
+        font-size: 12px;
+      }
+      .yqt-batch select {
+        padding: 10px;
+        width: 100%;
+        background: transparent;
+        color: inherit;
+      }
+      .yqt-records fieldset {
+        border: 1px solid #a6b3a9;
+        padding: 15px;
+        margin: 12px 0;
+      }
+      .yqt-records details {
+        padding: 12px;
+        border: 1px solid #a6b3a9;
+      }
+      .yqt-records summary {
+        cursor: pointer;
+      }
+      .yqt-records small,
+      .yqt-ledger small {
+        font-size: 11px;
+      }
+    </style>
+    <script>
+      window.CMS_MANUAL_INIT = true;
+    </script>
+    <script defer src="/admin/vendor/sveltia-cms.js"></script>
+    <script type="module" src="/admin/editor.js"></script>
+  </head>
+  <body>
+    <div id="status" role="status">正在加载内容编辑器…</div>
+  </body>
+</html>

@@ -1,0 +1,154 @@
+{
+  "camps": [
+    {
+      "id": "xili",
+      "name": "西丽训练营",
+      "english": "XILI · NANSHAN",
+      "venue": "Onetwo 足球场（大学城店）",
+      "frequency": "每周周六",
+      "time": "20:30–22:30",
+      "boots": "TF 足球鞋",
+      "contact": "王队",
+      "wechat": "awong1900",
+      "weekday": 6,
+      "enabled": true
+    },
+    {
+      "id": "bantian",
+      "name": "坂田训练营",
+      "english": "BANTIAN · SHENZHEN",
+      "venue": "OASIS 绿洲运动社区（天台）",
+      "frequency": "每周周四",
+      "time": "20:30–22:30",
+      "boots": "TF 足球鞋",
+      "contact": "欧阳队长",
+      "wechat": "OYZ921027",
+      "weekday": 4,
+      "enabled": true
+    }
+  ],
+  "sessions": [
+    {
+      "title": "热身准备",
+      "minutes": 15,
+      "english": "WARM UP"
+    },
+    {
+      "title": "技术训练",
+      "minutes": 25,
+      "english": "TECHNIQUE"
+    },
+    {
+      "title": "技能训练",
+      "minutes": 25,
+      "english": "SKILLS"
+    },
+    {
+      "title": "主题训练",
+      "minutes": 30,
+      "english": "TEAM WORK"
+    },
+    {
+      "title": "分组比赛",
+      "minutes": 30,
+      "english": "LET’S PLAY"
+    }
+  ],
+  "plans": [
+    {
+      "id": "A1",
+      "name": "全年会员",
+      "price": 500,
+      "period": "年",
+      "featured": true,
+      "description": "把一年的热爱，留给球场。",
+      "features": [
+        "1 年会员资格",
+        "优先参与全年超 30 场团队训练",
+        "训练含教练费，场地费 AA",
+        "优先参加友谊赛与正式比赛"
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "半年会员",
+      "price": 350,
+      "period": "半年",
+      "featured": false,
+      "description": "从这一段球场时光开始。",
+      "features": [
+        "半年会员资格",
+        "优先参与半年超 15 场团队训练",
+        "训练含教练费，场地费 AA",
+        "优先参加友谊赛与正式比赛"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "赞助支持",
+      "price": 5000,
+      "period": "礼包",
+      "featured": false,
+      "description": "一起支持这个非营利足球社区。",
+      "features": [
+        "支持训练营持续运营",
+        "获得赞助商相关权益",
+        "具体合作方式与负责人沟通"
+      ]
+    }
+  ],
+  "coaches": [
+    {
+      "name": "Juca",
+      "role": "主教练 / HEAD COACH",
+      "image": "/media/coachs/Juca.jpg",
+      "bio": [
+        "2023.5 起任一起踢主教练",
+        "2016 年起任 FC116 中国俱乐部主教练",
+        "2021 年起任 FC116 BRASIL Executive Director",
+        "CBF ACADEMY B 级教练资质"
+      ]
+    },
+    {
+      "name": "Alex",
+      "role": "教练 / COACH",
+      "image": null,
+      "bio": [
+        "2025.1 起任一起踢教练",
+        "2023.6 起任深圳绿茵兄弟教练"
+      ]
+    },
+    {
+      "name": "Sidnei",
+      "role": "教练 / COACH",
+      "image": "/media/coachs/Sidine.jpg",
+      "bio": [
+        "2025 年起任一起踢教练",
+        "2025 年任 FC116 BRASIL Coach"
+      ]
+    }
+  ],
+  "managers": [
+    {
+      "name": "王腾",
+      "role": "经理 / MANAGER",
+      "image": "/media/coachs/Ten.jpg",
+      "bio": [
+        "2015 年起参与一起踢，担任队长、教练、经理",
+        "2025 法兰克福足球俱乐部技战术进阶培训 Level II",
+        "2024 法兰克福基层足球训练培训 Level I",
+        "2022 英足总 Introduction to Coaching Football",
+        "2021 深圳足协 E 级教练证"
+      ]
+    },
+    {
+      "name": "欧阳正",
+      "role": "坂田队长 / CAPTAIN",
+      "image": "/media/coachs/Ouyang.jpg",
+      "bio": [
+        "2025 年起任坂田队长",
+        "全深圳高中杯赛四强"
+      ]
+    }
+  ]
+}

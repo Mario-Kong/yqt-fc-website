@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import training from '../assets/training.jpg';
+import team from '../assets/nanshancup.jpeg';
+import champion from '../assets/champion.jpeg';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  src: string;
+  alt: string;
+  class?: string;
+  eager?: boolean;
+  sizes?: string;
+}
+const { src, alt, eager = false, sizes = '90vw', class: className } = Astro.props;
+// 原有大图继续使用 Astro 多尺寸优化；后台新上传的照片保留自然比例。
+const optimized: Record<string, ImageMetadata> = {
+  '/media/training.jpg': training,
+  '/media/nanshancup.jpeg': team,
+  '/media/champion.jpeg': champion,
+};
+---
+
+{optimized[src] ? (
+  <Image
+    src={optimized[src]}
+    alt={alt}
+    class={className}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    widths={[480, 800, 1200, 1600]}
+    sizes={sizes}
+  />
+) : (
+  <img
+    src={src}
+    alt={alt}
+    class={className}
+    loading={eager ? 'eager' : 'lazy'}
+    style="width:100%;height:auto;object-fit:contain"
+  />
+)}

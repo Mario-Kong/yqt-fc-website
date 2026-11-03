@@ -1,0 +1,59 @@
+---
+import logo from '../data/logo.json';
+interface Props {
+  variant?: 'color' | 'mono' | 'symbol';
+  class?: string;
+}
+const { variant = 'color', class: className } = Astro.props;
+---
+
+<svg
+  class:list={['club-logo', className]}
+  viewBox={variant === 'symbol' ? '350 166 254 252' : logo.viewBox}
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  {variant === 'mono' ? (
+    logo.mono.map((path) => <path {...path} fill-rule="nonzero" fill="currentColor" />)
+  ) : (
+    <>
+      {variant === 'color' && (
+        <>
+          <g class="logo-shell">
+            {logo.shell.map((path) => (
+              <path {...path} fill-rule="nonzero" />
+            ))}
+          </g>
+          <g class="logo-tail">
+            {logo.tail.map((path) => (
+              <path {...path} fill-rule="nonzero" />
+            ))}
+          </g>
+        </>
+      )}
+      <g class="logo-ring">
+        {variant === 'symbol' &&
+          logo.symbolShell.map((path) => <path {...path} fill-rule="nonzero" />)}
+        {logo.ring.map((path) => (
+          <path {...path} fill-rule="nonzero" />
+        ))}
+      </g>
+      {variant === 'color' && (
+        <g class="logo-lettering">
+          {logo.wordmark.map((path) => (
+            <path {...path} fill-rule="nonzero" />
+          ))}
+          {logo.english.map((path) => (
+            <path {...path} fill-rule="nonzero" />
+          ))}
+        </g>
+      )}
+      <g class="logo-star">
+        {logo.star.map((path) => (
+          <path {...path} fill-rule="nonzero" />
+        ))}
+      </g>
+    </>
+  )}
+</svg>

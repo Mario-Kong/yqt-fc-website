@@ -1,0 +1,270 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import Pitch from '../components/Pitch.astro';
+import ContentImage from '../components/ContentImage.astro';
+import { frontmatter, Content as PageBody } from '../content/pages/home.md';
+import type { HomePage } from '../lib/page-types';
+const page = frontmatter as HomePage;
+import trainingData from '../data/training.json';
+import { players, matches, seasons } from '../lib/content';
+import site from '../data/site.json';
+import club from '../data/club.json';
+const stats =
+  site.statsYear === 2025
+    ? trainingData.archive2025
+    : {
+        trainingSessions:
+          seasons.find((s) => s.year === site.statsYear)?.completedSessions ?? '待补充',
+        matches: matches.filter(
+          (m) => m.date.startsWith(String(site.statsYear)) && m.status === 'completed',
+        ).length,
+      };
+const latest = matches.find((match) => match.status === 'completed' && match.score);
+const latestScore = latest?.score?.split(':') ?? [];
+const latestScorers = (latest?.note ?? '').split(';').slice(1).join(';').trim();
+const featured = players.filter((player) => player.featured).slice(0, 4);
+---
+
+<Layout>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">{page.eyebrow}</span>
+        <h1>
+          {page.title}
+          <br />
+          <em>{page.highlight}</em>
+        </h1>
+        <p class="hero-slogan" lang="en">
+          {page.sloganEnglish}
+        </p>
+        <p class="preserve-lines">{page.intro}</p>
+        <div class="button-row">
+          <a class="btn" href="/join/">
+            找到你的主场 <Arrow />
+          </a>
+          <a class="text-link" href="/about/">
+            认识一起踢 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="hero-bottom-note">
+          <span></span>
+          {page.note}
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <ContentImage
+          src={page.heroImage}
+          alt={page.heroAlt}
+          class="hero-image"
+          eager
+          sizes="(max-width:900px) 90vw, 52vw"
+        />
+        <figcaption class="hero-caption">
+          <span>OUR PEOPLE. OUR PITCH.</span>
+          <span>{page.heroCaption}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-repeat">FOOTBALL IS LIFE</span>
+      <b class="ticker-repeat">✦</b>
+      <span class="ticker-detail">轻松训练 · 无拘踢球</span>
+      <b class="ticker-detail">✦</b>
+      <span class="ticker-detail">EVERYONE BELONGS ON THE PITCH</span>
+      <b class="ticker-detail">✦</b>
+      <span>足球就是生活</span>
+      <b>✦</b>
+      <span>FOOTBALL IS LIFE</span>
+    </div>
+  </div>
+  <div class="container stats-strip">
+    <div class="stats-intro">
+      <strong>{page.statsTitle}</strong>
+      <p>{page.statsIntro}</p>
+    </div>
+    <div class="stat">
+      <strong>{stats.trainingSessions}</strong>
+      <small>场训练</small>
+      <p>{site.statsYear} 年训练记录</p>
+    </div>
+    <div class="stat">
+      <strong>{stats.matches}</strong>
+      <small>场比赛</small>
+      <p>{site.statsYear} 年比赛记录</p>
+    </div>
+    <div class="stat">
+      <strong>{String(club.camps.filter((c) => c.enabled).length).padStart(2, '0')}</strong>
+      <small>个训练点</small>
+      <p>
+        {club.camps
+          .filter((c) => c.enabled)
+          .map((c) => c.name)
+          .join(' / ')}
+      </p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div>
+          <span class="eyebrow">01 / MATCHDAY</span>
+          <h2>{page.matchTitle}</h2>
+        </div>
+        <a class="text-link" href="/schedule/">
+          全部赛程 <Arrow />
+        </a>
+      </div>
+      {latest && (
+        <article class="match-panel" data-reveal>
+          <Pitch />
+          <div class="match-meta">
+            <span>{latest.competition}</span>
+            <span class="status-dot">最近赛果 · {latest.date.replaceAll('-', '.')}</span>
+          </div>
+          <div class="match-scoreboard">
+            <div class="club-side">
+              <span>{latest.home}</span>
+            </div>
+            <div class="match-score">
+              <strong>
+                {latestScore[0]}
+                <span>:</span>
+                {latestScore[1]}
+              </strong>
+              <small>FULL TIME / 完场</small>
+            </div>
+            <div class="club-side">
+              <span>{latest.away}</span>
+            </div>
+          </div>
+          <div class="match-bottom">
+            <span>
+              {latest.venue}
+              {latestScorers && ` · 进球：${latestScorers}`}
+            </span>
+            <a href="/schedule/">回看这个赛季 ↗</a>
+          </div>
+        </article>
+      )}
+    </div>
+  </section>
+  <section class="section light-section">
+    <div class="container intro-grid">
+      <div class="intro-copy" data-reveal>
+        <span class="eyebrow">02 / MORE THAN A GAME</span>
+        <h2 class="preserve-lines">{page.storyTitle}</h2>
+        <div class="markdown-body" style="margin-top:16px">
+          <PageBody />
+        </div>
+        <div class="values-line">
+          {page.values.map((value) => (
+            <span>{value}</span>
+          ))}
+        </div>
+        <a class="text-link" href="/about/">
+          了解我们的故事 <Arrow />
+        </a>
+      </div>
+      <figure class="intro-photo" data-reveal>
+        <ContentImage
+          src={page.storyImage}
+          alt={page.storyAlt}
+          sizes="(max-width:760px) 90vw, 45vw"
+        />
+        <figcaption class="photo-label">{page.storyCaption}</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div>
+          <span class="eyebrow">03 / FIND YOUR PITCH</span>
+          <h2>{page.campsTitle}</h2>
+        </div>
+        <a class="text-link" href="/join/">
+          训练与费用 <Arrow />
+        </a>
+      </div>
+      <div class="camp-list" data-reveal>
+        {club.camps
+          .filter((c) => c.enabled)
+          .map((camp, i) => (
+            <a class="camp-row" href={`/join/#${camp.id}`}>
+              <span class="camp-number">0{i + 1}</span>
+              <h3>
+                {camp.name}
+                <small>{camp.english}</small>
+              </h3>
+              <p>
+                {camp.frequency} · {camp.time}
+                <br />
+                {camp.venue}
+              </p>
+              <span class="round-arrow">
+                <Arrow />
+              </span>
+            </a>
+          ))}
+      </div>
+      <p class="section-note">训练以当次通知为准。添加队长微信，了解最近一期安排。</p>
+    </div>
+  </section>
+  <section class="section light-section">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div>
+          <span class="eyebrow">04 / THE PEOPLE</span>
+          <h2>{page.playersTitle}</h2>
+        </div>
+        <a class="text-link" href="/team/">
+          认识全队 <Arrow />
+        </a>
+      </div>
+      <div class="player-grid">
+        {featured.map((player) => (
+          <a
+            href={`/team/#player-${player.id}`}
+            class="player-card"
+            data-reveal
+            aria-label={`认识${player.name}`}
+          >
+            <img
+              class="portrait"
+              src={player.image!}
+              alt={player.name}
+              loading="lazy"
+              width="400"
+              height="500"
+            />
+            <span class="player-number">{player.number.padStart(2, '0')}</span>
+            <div class="player-info">
+              <h3>{player.name}</h3>
+              <p>{player.english || 'YQT FOOTBALL CAMP'}</p>
+              <span class="player-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="join-banner">
+    <Pitch />
+    <div class="container">
+      <div>
+        <span class="eyebrow">YOUR NEXT GAME STARTS HERE</span>
+        <h2>{page.joinTitle}</h2>
+        <p>{page.joinIntro}</p>
+      </div>
+      <a class="btn dark" href="/join/#contact">
+        我也想一起踢 <Arrow />
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,193 @@
+---
+import { seasons } from '../lib/content';
+import Layout from '../layouts/Layout.astro';
+import Contact from '../components/Contact.astro';
+import Arrow from '../components/Arrow.astro';
+import club from '../data/club.json';
+import { frontmatter, Content as PageBody } from '../content/pages/join.md';
+import type { JoinPage } from '../lib/page-types';
+const page = frontmatter as JoinPage;
+import ActivityCalendar from '../components/ActivityCalendar';
+import { shanghaiToday } from '../lib/training';
+---
+
+<Layout title="加入训练 · 一起踢 YQT FC" active="join">
+  <section class="page-hero">
+    <span class="title-english" aria-hidden="true">
+      LET’S PLAY.
+    </span>
+    <div class="container">
+      <span class="eyebrow">JOIN THE CAMP / 加入训练</span>
+      <h1 class="preserve-lines">{page.title}</h1>
+      <p>{page.intro}</p>
+    </div>
+  </section>
+  <div class="container">
+    <nav class="page-tabs" aria-label="本页内容">
+      <a href="#camps">训练地点</a>
+      <a href="#training">训练安排</a>
+      <a href="#calendar">全年活动日历</a>
+      <a href="#membership">会员与费用</a>
+      <a href="#questions">常见问题</a>
+      <a href="#contact">联系队长</a>
+    </nav>
+  </div>
+  <section class="section" id="camps">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">01 / TWO PLACES, ONE TEAM</span>
+          <h2>找到你的主场。</h2>
+        </div>
+      </div>
+      <div class="two-col">
+        {club.camps
+          .filter((c) => c.enabled)
+          .map((camp) => (
+            <article class="camp-detail" id={camp.id} data-reveal>
+              <span class="eyebrow">{camp.english}</span>
+              <h3>{camp.name}</h3>
+              <p class="location">↗ {camp.venue}</p>
+              <dl>
+                <div>
+                  <dt>训练频率</dt>
+                  <dd>{camp.frequency}</dd>
+                </div>
+                <div>
+                  <dt>训练时间</dt>
+                  <dd>{camp.time}</dd>
+                </div>
+                <div>
+                  <dt>装备建议</dt>
+                  <dd>{camp.boots}</dd>
+                </div>
+                <div>
+                  <dt>训练咨询</dt>
+                  <dd>
+                    {camp.contact} · {camp.wechat}
+                  </dd>
+                </div>
+              </dl>
+              <button class="copy-button" data-copy={camp.wechat}>
+                复制{camp.contact}微信 <Arrow />
+              </button>
+            </article>
+          ))}
+      </div>
+      <p class="section-note">以上为常规训练安排，具体日期与场地以队长当次通知为准。</p>
+    </div>
+  </section>
+  <section class="section light-section" id="training">
+    <div class="container">
+      <span class="eyebrow">02 / A SESSION WITH US</span>
+      <h2 style="margin-top:16px">{page.trainingTitle}</h2>
+      <div class="markdown-body" style="margin-top:23px;font-size:14px;max-width:650px">
+        <PageBody />
+      </div>
+      <div class="session-timeline">
+        {club.sessions.map((session) => (
+          <div class="session-step">
+            <strong>
+              {session.minutes}
+              <small> min</small>
+            </strong>
+            <h3>{session.title}</h3>
+            <span>{session.english}</span>
+          </div>
+        ))}
+      </div>
+      <p class="section-note">各环节时长为参考，实际以当次教练安排为准。</p>
+      <div class="requirements">
+        {page.requirements.map((item) => (
+          <span>
+            <b>✓</b>
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section" id="calendar">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">03 / A YEAR ON THE PITCH</span>
+          <h2 class="preserve-lines">{page.calendarTitle}</h2>
+        </div>
+        <span class="calendar-section-caption">
+          FOOTBALL IS LIFE
+          <br />
+          足球就是生活
+        </span>
+      </div>
+      <p class="calendar-intro">{page.calendarIntro}</p>
+      <ActivityCalendar seasons={seasons} initialToday={shanghaiToday()} client:load />
+    </div>
+  </section>
+  <section class="section" id="membership">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">04 / MEMBERSHIP</span>
+          <h2>给热爱，一个长期席位。</h2>
+        </div>
+        <a class="text-link" href="/finance/">
+          了解财务公开 <Arrow />
+        </a>
+      </div>
+      <div class="pricing-grid">
+        {club.plans.map((plan) => (
+          <article class:list={['price-card', { featured: plan.featured }]} data-reveal>
+            <span class="eyebrow">{plan.id} / MEMBERSHIP</span>
+            {plan.featured && <span class="price-tag">一年一起踢</span>}
+            <h3>{plan.name}</h3>
+            <div class="price">
+              <small>¥ </small>
+              {plan.price}
+              <small> / {plan.period}</small>
+            </div>
+            <p>{plan.description}</p>
+            <ul>
+              {plan.features.map((feature) => (
+                <li>{feature}</li>
+              ))}
+            </ul>
+            <a href="#contact" class:list={['btn', plan.featured ? '' : 'outline']}>
+              咨询{plan.id === 'C' ? '赞助合作' : '会员方案'} <Arrow />
+            </a>
+          </article>
+        ))}
+      </div>
+      <p class="section-note">{page.feesNote}</p>
+    </div>
+  </section>
+  <section class="section light-section" id="questions">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">05 / GOOD TO KNOW</span>
+          <h2>上场前，你可能想知道。</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        {page.faq.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <p>{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">06 / SAY HELLO</span>
+          <h2>先打个招呼，球场再见。</h2>
+        </div>
+      </div>
+      <Contact />
+    </div>
+  </section>
+</Layout>

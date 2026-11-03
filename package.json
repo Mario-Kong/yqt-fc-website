@@ -1,0 +1,37 @@
+{
+  "name": "yqt-fc-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "check": "astro check",
+    "predev": "node scripts/prepare-cms.mjs",
+    "prebuild": "node scripts/prepare-cms.mjs",
+    "cms:prepare": "node scripts/prepare-cms.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "validate:content": "node scripts/verify-content.mjs",
+    "verify": "npm run validate:content && npm test && npm run check && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.2",
+    "astro": "7.4.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@sveltia/cms": "0.257.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.9.10",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules
+.astro
+dist
+public/admin
+src/data/logo.json
+brand
+review
+release
+output
+tmp
+package-lock.json

@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.sites-runtime/
+tmp/
+
+
+# Generated CMS bundle, environment secrets and review-only artifacts.
+public/admin/
+.env
+.env.*
+!.env.example
+release/
+review/
+output/
+__pycache__/
+*.pyc

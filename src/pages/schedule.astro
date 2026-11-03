@@ -1,0 +1,148 @@
+---
+import { matches } from '../lib/content';
+import Layout from '../layouts/Layout.astro';
+import ScheduleExplorer from '../components/ScheduleExplorer';
+import Arrow from '../components/Arrow.astro';
+import club from '../data/club.json';
+import links from '../data/links.json';
+import { frontmatter, Content as PageBody } from '../content/pages/schedule.md';
+import type { SchedulePage } from '../lib/page-types';
+const page = frontmatter as SchedulePage;
+import competition from '../data/competition.json';
+const standings = competition.standings.map((r) => [
+  r.rank,
+  r.team,
+  r.played,
+  r.won,
+  r.drawn,
+  r.lost,
+  r.goals,
+  r.points,
+]);
+const scorers = competition.scorers;
+---
+
+<Layout title="赛程与战绩 · 一起踢 YQT FC" active="schedule">
+  <section class="page-hero dark">
+    <span class="title-english" aria-hidden="true">
+      MATCHDAY.
+    </span>
+    <div class="container">
+      <span class="eyebrow">{page.season} SEASON / 比赛日</span>
+      <h1>{page.title}</h1>
+      <p>{page.intro}</p>
+      <div class="button-row">
+        <a class="btn" href={links.calendar}>
+          订阅赛程日历 <Arrow />
+        </a>
+        <a class="text-link" href="/join/">
+          我也想加入 <Arrow />
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">FIXTURES & RESULTS</span>
+          <h2>赛程与赛果。</h2>
+        </div>
+        <span class="eyebrow muted">YQT FC / {page.season}</span>
+      </div>
+      <ScheduleExplorer matches={matches} updatedThrough={page.updatedThrough} client:load />
+    </div>
+  </section>
+  <section class="section light-section">
+    <div class="container standings-grid">
+      <div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">LEAGUE TABLE</span>
+            <h2 style="font-size:32px">{competition.title}</h2>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="standings">
+            <caption class="sr-only">
+              {competition.season}
+              {competition.title}积分榜
+            </caption>
+            <thead>
+              <tr>
+                {['排名', '球队', '赛', '胜', '平', '负', '进/失', '积分'].map((label) => (
+                  <th scope="col">{label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {standings.map((row) => (
+                <tr class:list={[{ highlight: row[1] === '一起踢 FC' }]}>
+                  {row.map((value) => (
+                    <td>{value}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="section-note">{competition.note}</p>
+      </div>
+      <div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">GOAL SCORERS</span>
+            <h2 style="font-size:32px">把握每次机会。</h2>
+          </div>
+        </div>
+        {scorers.map(({ name, goals, assists }, i) => (
+          <div class="scorer">
+            <span class="rank">0{i + 1}</span>
+            <span class="name">{name}</span>
+            <small>{assists} 助攻</small>
+            <strong>{goals}</strong>
+            <small>进球</small>
+          </div>
+        ))}
+        <p class="section-note">{competition.scorersNote}</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">BETWEEN MATCHDAYS</span>
+          <h2>比赛之外，继续练习。</h2>
+        </div>
+        <a class="text-link" href="/join/">
+          了解训练 <Arrow />
+        </a>
+      </div>
+      <div class="camp-list">
+        {club.camps
+          .filter((c) => c.enabled)
+          .map((camp, i) => (
+            <a class="camp-row" href={`/join/#${camp.id}`}>
+              <span class="camp-number">0{i + 1}</span>
+              <h3>
+                {camp.name}
+                <small>{camp.english}</small>
+              </h3>
+              <p>
+                {camp.frequency} · {camp.time}
+                <br />
+                {camp.venue}
+              </p>
+              <span class="round-arrow">
+                <Arrow />
+              </span>
+            </a>
+          ))}
+      </div>
+      <div class="section-note markdown-body">
+        <PageBody />
+      </div>
+    </div>
+  </section>
+</Layout>

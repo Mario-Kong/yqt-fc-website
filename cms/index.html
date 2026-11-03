@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>一起踢 · 内容工作台</title>
+    <link rel="icon" href="/favicon.svg?v=full-20261103" type="image/svg+xml" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f7f0;
+        color: #142922;
+        font-family: Inter, 'PingFang SC', system-ui;
+        line-height: 1.7;
+      }
+      header {
+        background: #142922;
+        color: white;
+        padding: 28px 7vw;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      header img {
+        width: 112px;
+        height: auto;
+        flex-shrink: 0;
+      }
+      header a {
+        margin-left: auto;
+        color: #baff38;
+        text-decoration: none;
+        font-size: 13px;
+      }
+      main {
+        max-width: 1100px;
+        margin: auto;
+        padding: 60px 28px;
+      }
+      h1 {
+        font-size: 46px;
+        line-height: 1.2;
+        margin: 15px 0;
+      }
+      h2 {
+        font-size: 22px;
+      }
+      p {
+        color: #63776c;
+      }
+      small {
+        letter-spacing: 0.15em;
+      }
+      .actions {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin: 32px 0;
+      }
+      .btn {
+        display: inline-block;
+        background: #142922;
+        color: white;
+        padding: 14px 22px;
+        text-decoration: none;
+        font-weight: 650;
+      }
+      .btn.primary {
+        background: #baff38;
+        color: #142922;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .cards article {
+        border: 1px solid #dbe2d5;
+        background: white;
+        padding: 22px;
+      }
+      .cards b {
+        display: block;
+        font-size: 20px;
+      }
+      .notice {
+        padding: 18px 22px;
+        background: #e9efdf;
+        border-left: 3px solid #1d4c9e;
+      }
+      ol {
+        padding-left: 23px;
+      }
+      footer {
+        border-top: 1px solid #dbe2d5;
+        margin-top: 40px;
+        padding-top: 18px;
+        font-size: 12px;
+        color: #63776c;
+      }
+      @media (max-width: 650px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        h1 {
+          font-size: 34px;
+        }
+        main {
+          padding: 40px 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="/brand/logo-color.svg" alt="一起踢队徽" /><strong>YQT FC · 内容工作台</strong
+      ><a href="/">返回网站 ↗</a>
+    </header>
+    <main>
+      <small>FOOTBALL IS LIFE / 管理内容，让热爱继续</small>
+      <h1>把球队的新故事，<br />更新到这里。</h1>
+      <p>
+        编辑训练安排、比赛赛果、队员资料与财务记录。页面介绍通过 Markdown
+        源文件维护。先保存草稿，预览确认后再发布。
+      </p>
+      <div class="actions">
+        <a class="btn primary" id="edit" href="/admin/editor/">进入内容编辑器 →</a
+        ><a class="btn" href="/admin/demo/">先体验表单与预览</a>
+      </div>
+      <div class="notice" id="connection">正在检查连接配置…</div>
+      <section class="cards" style="margin-top: 32px">
+        <article>
+          <b>01 · 编辑</b>
+          <p>中文表单、照片上传、训练计划和金额表格。</p>
+        </article>
+        <article>
+          <b>02 · 草稿</b>
+          <p>GitHub 模式下，保存草稿不会更新公开网站；两位维护者都可以继续编辑或发布。</p>
+        </article>
+        <article>
+          <b>03 · 历史</b>
+          <p>编辑器侧栏查看修改人、时间和提交记录。恢复旧内容以一次新修改发布，保留历史。</p>
+        </article>
+      </section>
+      <h2>第一次使用</h2>
+      <ol>
+        <li>本地开发：用 Chrome 打开编辑器，选择“使用本地仓库”，选择已初始化 Git 的项目根目录。</li>
+        <li>在线协作：连接新 GitHub 仓库和登录服务后，用各自的 GitHub 账号进入。</li>
+        <li>草稿发布后会触发网站构建。GitHub Actions 成功后，公开页面才会更新。</li>
+      </ol>
+      <p>体验模式使用此浏览器中的独立副本，不会修改源码或线上网站，也不模拟远程草稿和提交历史。</p>
+      <footer>开发与接入说明：项目 docs/CMS.md · 代码导读：docs/ARCHITECTURE.md</footer>
+    </main>
+    <script type="module">
+      const settings = await fetch('/admin/settings.json').then((r) => r.json());
+      const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+      document.querySelector('#connection').textContent = settings.configured
+        ? `已配置仓库 ${settings.repo}。${settings.authConfigured ? '可使用 GitHub 登录。' : 'GitHub OAuth 登录服务待配置。'}`
+        : '新 GitHub 仓库尚未连接。现在可以体验表单与预览；共享草稿、修改历史和在线发布将在仓库接入后启用。';
+      if (!settings.configured && !local) {
+        document.querySelector('#edit').href = '/admin/demo/';
+        document.querySelector('#edit').textContent = '体验内容编辑器 →';
+      }
+    </script>
+  </body>
+</html>

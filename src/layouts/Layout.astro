@@ -1,0 +1,196 @@
+---
+import '../styles/global.css';
+import '../styles/brand.css';
+import '../styles/experience.css';
+import Logo from '../components/Logo.astro';
+import Arrow from '../components/Arrow.astro';
+import links from '../data/links.json';
+import site from '../data/site.json';
+interface Props {
+  title?: string;
+  description?: string;
+  active?: string;
+}
+const { title = site.title, description = site.description, active = '' } = Astro.props;
+const nav = [
+  { href: '/join/', label: '加入训练', key: 'join' },
+  { href: '/schedule/', label: '赛程与战绩', key: 'schedule' },
+  { href: '/team/', label: '我们的球队', key: 'team' },
+  { href: '/finance/', label: '财务公开', key: 'finance' },
+  { href: '/about/', label: '关于一起踢', key: 'about' },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#13221f" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.svg?v=full-20261103" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      跳转到主要内容
+    </a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="/" aria-label="一起踢首页">
+          <Logo class="nav-logo" />
+          <span class="brand-caption">
+            YQT FOOTBALL CAMP
+            <br />
+            <small>SHENZHEN · SINCE 2015</small>
+          </span>
+        </a>
+        <nav class="desktop-nav" aria-label="主导航">
+          {nav.map((item) => (
+            <a
+              class:list={[{ active: active === item.key }]}
+              aria-current={active === item.key ? 'page' : undefined}
+              href={item.href}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <a class="header-cta" href="/join/#contact">
+          一起上场 <Arrow />
+        </a>
+        <button
+          class="menu-toggle"
+          aria-label="打开导航"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="手机导航" hidden>
+        {nav.map((item) => (
+          <a aria-current={active === item.key ? 'page' : undefined} href={item.href}>
+            {item.label}
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a href="/" class="footer-brand" aria-label="一起踢首页">
+              <Logo class="footer-logo" />
+            </a>
+            <p class="footer-slogan">
+              {site.slogan}
+              <br />
+              <span lang="en">{site.sloganEnglish}</span>
+            </p>
+          </div>
+          <div class="footer-links">
+            <div>
+              <span>在场上</span>
+              <a href="/join/">加入训练</a>
+              <a href="/schedule/">比赛日</a>
+              <a href="/team/">我们的球队</a>
+            </div>
+            <div>
+              <span>在场下</span>
+              <a href="/finance/">财务公开</a>
+              <a href="/about/#opportunities">加入团队</a>
+              <a href="/join/#contact">联系我们</a>
+            </div>
+            <div>
+              <span>保持连接</span>
+              <a href={links.xiaohongshu} target="_blank" rel="noopener noreferrer">
+                小红书 ↗
+              </a>
+              <a href={links.douyin} target="_blank" rel="noopener noreferrer">
+                抖音 ↗
+              </a>
+              <a href={links.learn} target="_blank" rel="noopener noreferrer">
+                训练分析 ↗
+              </a>
+              <a href={links.timer} target="_blank" rel="noopener noreferrer">
+                IORI 计时器 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>
+            © {site.foundedYear}–{new Date().getFullYear()} YQT FC · {site.copyright}
+          </span>
+          <span>FOOTBALL IS LIFE.</span>
+          <a href={site.filingUrl} target="_blank" rel="noopener noreferrer">
+            {site.filing}
+          </a>
+        </div>
+      </div>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const menu = document.querySelector<HTMLElement>('#mobile-nav');
+      toggle?.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.setAttribute('aria-label', expanded ? '打开导航' : '关闭导航');
+        if (menu) menu.hidden = expanded;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu && toggle) {
+          menu.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.setAttribute('aria-label', '打开导航');
+        }
+      });
+      let toastTimer: ReturnType<typeof setTimeout>;
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) =>
+        button.addEventListener('click', async () => {
+          const value = button.dataset.copy!;
+          const toast = document.getElementById('toast');
+          try {
+            await navigator.clipboard.writeText(value);
+            if (toast) toast.textContent = '微信号已复制，打开微信添加朋友即可。';
+          } catch {
+            if (toast) toast.textContent = `请长按选择并复制微信号：${value}`;
+          }
+          toast?.classList.add('visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast?.classList.remove('visible'), 4500);
+        }),
+      );
+      const observed = document.querySelectorAll('[data-reveal]');
+      if (
+        'IntersectionObserver' in window &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        const observer = new IntersectionObserver(
+          (entries) =>
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            }),
+          { threshold: 0.08 },
+        );
+        observed.forEach((el) => {
+          el.classList.add('will-reveal');
+          observer.observe(el);
+        });
+      }
+    </script>
+  </body>
+</html>

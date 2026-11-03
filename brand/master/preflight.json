@@ -1,0 +1,10 @@
+{
+  "closed_paths": true,
+  "finite_coordinates": true,
+  "counts": {
+    "live_geometry": 342,
+    "flattened_print_inks": 654
+  },
+  "ink_overlap_area": 0.0,
+  "uncovered_area": 0.0
+}
