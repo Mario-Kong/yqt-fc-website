@@ -33,4 +33,4 @@
 
 GitHub 仓库已建立为 `Mario-Kong/yqt-fc-website`，OAuth 尚未配置。真实 GitHub 登录、两人共享草稿、发布合并、提交历史及部署后的前台更新仍需接入后联合验收。当前浏览器体验模式不等同于远程草稿和发布测试。
 
-尚未验证真实手机、微信内置浏览器、线上 HTTPS、仓库权限和公网部署。GitHub Actions 文件已准备，未在新远程仓库运行。部署方式和接入步骤见 [CMS.md](CMS.md)。
+尚未验证真实手机、微信内置浏览器、线上 HTTPS、队长账号的仓库权限和公网部署。源码已推送到公开仓库，GitHub Actions 已接入，最新结果见[构建记录](https://github.com/Mario-Kong/yqt-fc-website/actions/workflows/deploy.yml)；网站自动部署开关仍未开启。部署方式和接入步骤见 [CMS.md](CMS.md)。
