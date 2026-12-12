@@ -158,13 +158,17 @@ test('所有编辑栏目都有可渲染的内容预览，图片保持完整比�
     },
     config,
   );
-  let count = 0;
+  assert.deepEqual(
+    config.collections.map((c) => c.name).sort(),
+    ['finance', 'matches', 'players', 'seasons'],
+  );
   for (const c of config.collections) {
     const files =
       c.files ||
       readdirSync(new URL(`../${c.folder}/`, import.meta.url))
         .filter((f) => f.endsWith('.md'))
         .map((f) => ({ name: f.slice(0, -3), file: `${c.folder}/${f}` }));
+    assert.ok(files.length > 0, `${c.name} 缺少可验证的预览内容`);
     for (const file of files) {
       const data = readMarkdown(new URL(`../${file.file}`, import.meta.url)),
         entry = {
@@ -179,10 +183,8 @@ test('所有编辑栏目都有可渲染的内容预览，图片保持完整比�
       );
       assert.ok(html.includes('一起踢 · 内容预览'));
       assert.ok(!html.includes('[object Object]'));
-      count++;
     }
   }
-  assert.equal(count, 56);
 });
 test('公开链接与字段类型阻止无效值', () => {
   assert.throws(() =>

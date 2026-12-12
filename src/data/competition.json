@@ -68,28 +68,28 @@
   "scorers": [
     {
       "name": "马啸龙",
-      "goals": 6,
-      "assists": 2
+      "goals": 10,
+      "assists": 3
     },
     {
       "name": "刘雪",
-      "goals": 5,
-      "assists": 6
+      "goals": 6,
+      "assists": 0
     },
     {
       "name": "王腾",
       "goals": 4,
-      "assists": 1
+      "assists": 3
     },
     {
       "name": "Juca",
       "goals": 3,
-      "assists": 8
+      "assists": 10
     },
     {
       "name": "Mika",
       "goals": 3,
-      "assists": 1
+      "assists": 3
     }
   ]
 }
